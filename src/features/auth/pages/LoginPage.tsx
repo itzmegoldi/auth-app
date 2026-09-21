@@ -9,6 +9,7 @@ import { setCredentials, type AuthObject, type UserObject } from "../authSlice";
 
 import { api_request } from "../../../api/axios";
 import { getDecodedAccessToken } from "../../../api/jwt";
+import { GoogleLogin } from "@react-oauth/google";
 
 interface LoginFormData {
   email: string;
@@ -21,7 +22,6 @@ function LoginPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log(auth);
     if (auth.isAuthenticated) {
       navigate("/clients");
     }
@@ -56,6 +56,15 @@ function LoginPage() {
     });
   };
 
+
+  const handleGoogleLogin = async (response: any) => {
+    const credential = response.credential;
+
+    console.log(credential);
+
+    // Send credential to your backend
+  };
+
   return (
     <div>
       <form onSubmit={handleSubmit(onSubmit)} autoComplete="on">
@@ -73,6 +82,10 @@ function LoginPage() {
         />
 
         <button type="submit">Login</button>
+        <GoogleLogin 
+        onSuccess={handleGoogleLogin} 
+        onError={() => console.log("google login Failed")} 
+        />
       </form>
     </div>
   );

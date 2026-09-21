@@ -9,7 +9,7 @@ function AuthLayout() {
   const navigate = useNavigate();
   useEffect(() => {
     navigate("/login");
-  });
+  },[]);
   return (
     <div>
       {/* <ThemeSelector /> */}
