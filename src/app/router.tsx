@@ -5,6 +5,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import AppLayout from "../layouts/AppLayout";
 import DashboardPage from "../features/dashboard/pages/dashboard";
 import PageNotFound from "../components/NotFoundPage";
+import ProtectedRoute from "../routes/ProtectedRoute";
 
 export const router = createBrowserRouter([
   {
@@ -17,7 +18,7 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  {
+  { element: <ProtectedRoute />, children: [{
     path: "/clients",
     element: <AppLayout />,
     children: [
@@ -26,7 +27,7 @@ export const router = createBrowserRouter([
         element: <DashboardPage />,
       },
     ],
-  },
+  }] },
   {
     path: "*",
     element: <PageNotFound />,

@@ -1,4 +1,3 @@
-import React from "react";
 import { CSidebar, CSidebarNav, CNavItem, CNavTitle } from "@coreui/react";
 
 import CIcon from "@coreui/icons-react";

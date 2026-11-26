@@ -1,5 +1,5 @@
-function DashboardPage() {
-  return <div>dashboard</div>;
-}
+import AdminConsole from "./AdminConsole";
+
+function DashboardPage() { return <AdminConsole />; }
 
 export default DashboardPage;

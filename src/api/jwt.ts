@@ -1,8 +1,13 @@
-import { jwtDecode } from "jwt-decode";
+import { jwtDecode, type JwtPayload } from "jwt-decode";
 
-export function getDecodedAccessToken(token) {
+export interface AccessTokenPayload extends JwtPayload {
+  sub: string;
+  email: string;
+}
+
+export function getDecodedAccessToken(token: string): AccessTokenPayload | null {
   try {
-    return jwtDecode(token);
+    return jwtDecode<AccessTokenPayload>(token);
   } catch (Error) {
     return null;
   }

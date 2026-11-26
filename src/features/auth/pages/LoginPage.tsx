@@ -32,12 +32,13 @@ function LoginPage() {
   const onSubmit = (data: LoginFormData) => {
     console.log(data);
 
-    api_request("post", "/user/admin-login", {
+    api_request("POST", "/user/admin-login", {
       data,
-      success_handler: (response) => {
+      success_handler: (response: { data: { access_token: string } }) => {
         const responseData = response.data;
         const authToken: string = responseData.access_token;
         const decodedToken = getDecodedAccessToken(authToken);
+        if (!decodedToken) return;
         const user: UserObject = {
           id: decodedToken.sub,
           email: decodedToken.email,

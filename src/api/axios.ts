@@ -4,21 +4,6 @@ import { logout, setCredentials } from "../features/auth/authSlice";
 import {type UserObject} from "../features/auth/authSlice";
 
 
-interface Config {
-  data?: any;
-  params?: any;
-  success_handler?: (response: any) => void;
-  error_handler?: (error: any) => void;
-  finally_handler?: () => void;
-  requires_auth?: boolean;
-  responseType?: "json" | "blob";
-  onDownloadProgress?: (progressEvent: any) => void;
-  onUploadProgress?: (progressEvent: any) => void;
-  headers?: any;
-  timeout?: number;
-  signal?: AbortSignal;
-}
-
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   withCredentials: true,
@@ -28,7 +13,7 @@ let refreshPromise: Promise<any> | null = null;
 
 api.interceptors.request.use(
   (config) => {
-    const requiresAuth = config.requiresAuth !== false;
+    const requiresAuth = (config as typeof config & { requiresAuth?: boolean }).requiresAuth !== false;
 
     if (requiresAuth) {
       const accessToken = store.getState().auth.accessToken;
@@ -129,14 +114,14 @@ export const api_request = async (
     signal = null,
 
     ...axiosOptions
-  } = {},
+  }: any = {},
 ) => {
   try {
-    const config: Config = {
+    const config: any = {
       method,
       url: endpoint,
       requiresAuth: requires_auth,
-      responseType,
+      responseType: responseType as "json" | "blob",
     };
 
     /*
@@ -196,19 +181,19 @@ export const api_request = async (
     const response = await api(config);
 
     if (success_handler) {
-      success_handler(response);
+      (success_handler as (value: unknown) => void)(response);
     }
 
     return response.data;
   } catch (error) {
     if (error_handler) {
-      error_handler(error);
+      (error_handler as (value: unknown) => void)(error);
     }
 
     throw error;
   } finally {
     if (finally_handler) {
-      finally_handler();
+      (finally_handler as () => void)();
     }
   }
 };

@@ -1,6 +1,4 @@
 import { Outlet } from "react-router-dom";
-import RouterTitle from "../components/RouterTitle";
-import SideBar from "../components/SideBar";
 import { useNavigate } from "react-router-dom";
 
 import { useAppDispatch } from "../app/hooks";
@@ -16,14 +14,8 @@ function AppLayout() {
   };
   return (
     <div>
-      <header>
-        <RouterTitle />
-      </header>
       <main>
-        <div className="d-flex">
-          <SideBar onLogout={handleLogout} />
-          <Outlet />
-        </div>
+        <Outlet context={{ onLogout: handleLogout }} />
       </main>
     </div>
   );
